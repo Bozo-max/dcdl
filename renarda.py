@@ -1,10 +1,11 @@
 import pandas as pd
 from unidecode import unidecode
 from copy import deepcopy
+from pathlib import Path
 
 
 
-df = pd.read_csv('Lexique383.tsv', sep='\t')
+df = pd.read_csv(Path(__file__).parent / 'Lexique383.tsv', sep='\t')
 dico = df[['ortho', 'lemme', 'genre', 'nombre','cgram','nblettres']]
 dico = dico[dico['nblettres']<=10]
 dico = dico['lemme'].drop_duplicates().dropna()
